@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Invitation ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --deep-red: #ff385c;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            border: 1px solid white;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1 { color: var(--deep-red); font-size: 1.8rem; margin-bottom: 1rem; }
+        p { color: #444; font-size: 1.1rem; line-height: 1.4; }
+
+        .buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        #yesBtn {
+            background-color: var(--deep-red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 56, 92, 0.4);
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #888;
+            position: relative;
+        }
+
+        .hidden { display: none; }
+        
+        .celebration-emoji { font-size: 4rem; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="invite-content">
+            <h1>Will you be my Valentine? ❤️</h1>
+            <p>I’ve got a special evening planned and I’d love for you to be there.</p>
+            <div class="buttons">
+                <button id="yesBtn" onclick="showSuccess()">YES!</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="success-msg" class="hidden">
+            <h1>Yay! Can't wait! 🌹</h1>
+            <p>It's a date. I'll send you the details shortly!</p>
+            <div class="celebration-emoji">🥰✨</div>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts logic
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Success state logic
+        function showSuccess() {
+            document.getElementById('invite-content').classList.add('hidden');
+            document.getElementById('success-msg').classList.remove('hidden');
+            document.body.style.background = "linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)";
+            
+            // Burst of hearts
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        }
+
+        // The "Catch Me If You Can" No Button
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
